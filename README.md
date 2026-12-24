@@ -1,0 +1,20 @@
+<!-- terminal-header:start -->
+<p align="center"><img src="assets/banner.svg" alt="Cloud-Lint: risky settings in AWS exports" width="100%"></p>
+
+<p align="center"><a href="https://devadd2105-max.github.io/Cloud-Lint/"><b>Project page</b></a> · <a href="https://devadd2105-max.github.io/">Portfolio</a> · Built by Balamurugan <b>Devadarshan</b></p>
+<!-- terminal-header:end -->
+
+# Cloud-Lint
+
+Finds risky cloud settings in files exported with the AWS command line. It never connects to the account and needs no keys. Python 3.10+, no other packages.
+
+```
+python3 -m cloudlint samples/*
+python3 -m unittest discover -s tests
+```
+
+It reads bucket policies, public access blocks, security groups, IAM policy documents and the credential report, and reports public storage, management ports open to the internet, allow-everything policies, users without MFA and root access keys.
+
+## Limits
+- AWS only. It has not been tried on a real account's export, only on the small practice files here.
+- It sees one export at a time, so it does not work out what a combination of policies allows.

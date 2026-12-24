@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloud-Lint: risky settings in AWS exports</title>
+<meta name="description" content="Finds risky cloud settings in files exported with the AWS command line. It never connects to the account and needs no keys. Python 3.10+, no other packages.">
+<meta name="author" content="Balamurugan Devadarshan">
+<meta name="theme-color" content="#060b1f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/terminal.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap">
+  <a class="who" href="https://devadd2105-max.github.io/"><span class="logo">BD</span><span><b>devadarshan</b>@sec:~/cloud-lint</span></a>
+  <nav class="nav" aria-label="On this page"><a href="#run-it">run it</a><a href="#limits">limits</a></nav>
+</div></header>
+<main id="main" class="wrap">
+  <div class="term">
+    <div class="tb" aria-hidden="true"><i></i><i></i><i></i><span>~/cloud-lint — bash</span></div>
+    <div class="body">
+      <p class="prompt" aria-hidden="true"><b>$</b> ./cloud-lint --about<span class="cursor"></span></p>
+      <h1>Cloud-Lint</h1>
+      <p class="tagline">risky settings in AWS exports</p>
+      <p class="summary">Finds risky cloud settings in files exported with the AWS command line. It never connects to the account and needs no keys. Python 3.10+, no other packages.</p>
+      <ul class="chips" aria-label="Topics"><li>Cloud</li><li>AWS</li><li>No keys needed</li></ul>
+      <div class="actions"><a class="btn pri" href="https://github.com/devadd2105-max/Cloud-Lint">View the code</a><a class="btn sec" href="#run-it">Read on</a></div>
+    </div>
+  </div>
+  <ul class="stats" aria-label="Key facts"><li class="stat"><div class="v">2</div><div class="l">tests</div><div class="n">run before publishing</div></li><li class="stat"><div class="v">0</div><div class="l">connections to the account</div><div class="n">reads exported files only</div></li></ul>
+  <section id="run-it" aria-labelledby="h-run-it"><h2 id="h-run-it">run it</h2><pre><code>python3 -m cloudlint samples/*
+python3 -m unittest discover -s tests</code></pre><p>It reads bucket policies, public access blocks, security groups, IAM policy documents and the credential report, and reports public storage, management ports open to the internet, allow-everything policies, users without MFA and root access keys.</p></section><section id="limits" aria-labelledby="h-limits"><h2 id="h-limits">limits</h2><ul class="log"><li><span>AWS only. It has not been tried on a real account's export, only on the small practice files here.</span></li><li><span>It sees one export at a time, so it does not work out what a combination of policies allows.</span></li></ul></section>
+</main>
+<footer><div class="wrap">
+  <span>Built by Balamurugan <b>Devadarshan</b></span>
+  <span><a href="https://devadd2105-max.github.io/">Portfolio</a> · <a href="https://github.com/devadd2105-max/Cloud-Lint">Source on GitHub</a></span>
+</div></footer>
+</body>
+</html>
